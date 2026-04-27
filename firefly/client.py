@@ -111,9 +111,7 @@ class Client:
 
 def RemoteFunction(client, func_name):
     def wrapped(*args, **kwargs):
-        if args:
-            raise FireflyError('Firefly functions only accept named arguments')
-        return client.call_func(func_name, **kwargs)
+        pass
     wrapped.__name__ = func_name
     wrapped.__qualname__ = func_name
     wrapped.__doc__ = client.get_doc(func_name)

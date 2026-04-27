@@ -43,14 +43,7 @@ def load_from_env():
         app.set_allowed_origins(allow_origins)
 
 def parse_args():
-    p = argparse.ArgumentParser()
-    p.add_argument("--version", action="store_true", help="Prints the firefly version")
-    p.add_argument("-t", "--token", help="token to authenticate the requests")
-    p.add_argument("-b", "--bind", dest="ADDRESS", default="127.0.0.1:8000")
-    p.add_argument("-c", "--config", dest="config_file", default=None)
-    p.add_argument("--allow-origins", default=None, help="Origins to allow for cross-origin resource sharing")
-    p.add_argument("functions", nargs='*', help="functions to serve")
-    return p.parse_args()
+    pass
 
 def load_function(function_spec, path=None, name=None):
     if "." not in function_spec:
@@ -96,37 +89,7 @@ def setup_logger():
 
 def main():
     # ensure current directory is added to sys.path
-    if "" not in sys.path:
-        sys.path.insert(0, "")
-
-    args = parse_args()
-
-    if args.version:
-        print("Firefly Version {}".format(__version__))
-        return
-
-    if (args.functions and args.config_file) or (not args.functions and not args.config_file):
-        raise FireflyError("Invalid arguments provided. Please specify either a config file or a list of functions.")
-
-    token = None
-
-    if len(args.functions):
-        functions = load_functions(args.functions)
-    elif args.config_file:
-        functions, token = parse_config_data(parse_config_file(args.config_file))
-
-    token = token or args.token
-
-    app.set_auth_token(token)
-    if args.allow_origins:
-        app.set_allowed_origins(args.allow_origins)
-    add_routes(app, functions)
-
-    host, port = args.ADDRESS.split(":", 1)
-    port = int(port)
-    print("http://{}/".format(args.ADDRESS))
-    server = make_server(host, port, app)
-    server.serve_forever()
+    pass
 
 setup_logger()
 logger.info("Starting Firefly...")
